@@ -2,8 +2,6 @@ name: Build XDC
 
 on:
   push:
-    branches:
-      - main
 
 permissions:
   contents: read
