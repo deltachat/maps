@@ -1,0 +1,24 @@
+name: Build XDC
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build maps.xdc
+        run: |
+          ./create-xdc.sh maps
+          unzip -t maps.xdc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: maps-xdc
+          path: maps.xdc
+          if-no-files-found: error
